@@ -1,0 +1,62 @@
+# === Arduino / Embedded ===
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+*.eep
+*.lst
+*.sym
+build/
+.build/
+
+# === IDE Files ===
+# Arduino IDE
+*.ino.cpp
+.arduino/
+
+# VS Code
+.vscode/
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# === OS Files ===
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.Trash-*
+
+# === Documents (keep source, ignore temp) ===
+~$*.docx
+~$*.pptx
+*.tmp
+
+# === Misc ===
+*.log
+*.bak
+*.swp
+*.swo
+
+# === Large Media (uploaded via GitHub Releases) ===
+media/demo_video.mp4
+
+# === Old Project Files ===
+my project/
+*.docx
+*.pptx
+*.mp4
+!media/*.png
