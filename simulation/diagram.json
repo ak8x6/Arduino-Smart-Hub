@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "author": "Smart Hub Project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0.6, "left": -10.2, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": 16, "left": 293.6, "attrs": { "pins": "i2c" } },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -172.5,
+      "left": 177,
+      "attrs": { "temperature": "11.2", "humidity": "56" }
+    },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -178.4, "left": -7.38, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -83.2,
+      "left": -181.6,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "servo", "top": 199.6, "left": 201.6, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 69.6, "left": -161.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": 200, "left": -100, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 250,
+      "left": -100,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": -51.4,
+      "left": 220.8,
+      "attrs": { "color": "green" }
+    }
+  ],
+  "connections": [
+    [ "lcd:SDA", "uno:A4", "green", [] ],
+    [ "lcd:SCL", "uno:A5", "green", [] ],
+    [ "lcd:VCC", "uno:5V", "red", [] ],
+    [ "lcd:GND", "uno:GND", "black", [] ],
+    [ "dht:SDA", "uno:2", "green", [] ],
+    [ "dht:VCC", "uno:5V", "red", [] ],
+    [ "dht:GND", "uno:GND", "black", [] ],
+    [ "pir:OUT", "uno:3", "green", [] ],
+    [ "pir:VCC", "uno:5V", "red", [] ],
+    [ "pir:GND", "uno:GND", "black", [] ],
+    [ "ldr:AO", "uno:A0", "green", [] ],
+    [ "ldr:VCC", "uno:5V", "red", [] ],
+    [ "ldr:GND", "uno:GND", "black", [] ],
+    [ "btn:2.l", "uno:4", "green", [] ],
+    [ "btn:1.l", "uno:GND", "black", [] ],
+    [ "servo:PWM", "uno:9", "green", [] ],
+    [ "servo:V+", "uno:5V", "red", [] ],
+    [ "servo:GND", "uno:GND", "black", [] ],
+    [ "buzzer:PIN", "uno:7", "green", [] ],
+    [ "buzzer:GND", "uno:GND", "black", [] ],
+    [ "led:A", "uno:8", "green", [] ],
+    [ "led:C", "r1:1", "green", [] ],
+    [ "r1:2", "uno:GND", "black", [] ],
+    [ "uno:7", "buzzer:2", "green", [ "v288.6", "h-141" ] ],
+    [ "r1:2", "uno:GND.2", "green", [ "v0" ] ],
+    [ "buzzer:1", "uno:GND.1", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
