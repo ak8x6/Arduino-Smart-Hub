@@ -60,3 +60,5 @@ my project/
 *.pptx
 *.mp4
 !media/*.png
+
+setup_repo.ps1
